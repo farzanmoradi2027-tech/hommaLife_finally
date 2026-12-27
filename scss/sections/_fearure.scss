@@ -1,0 +1,361 @@
+@use "../base/variables" as *;
+
+// ---------- رنگ‌های همزن: دکمه‌های رادیویی نامرئی ----------
+
+.pick {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+// ---------- معرفی ----------
+
+.intro {
+  padding-top: $space-2;
+  text-align: center;
+
+  .tag {
+    display: inline-block;
+    padding: 4px 14px;
+    background: $color-tile;
+    border-radius: 14px;
+    font-size: 12px;
+  }
+
+  .title {
+    margin-top: $space-2;
+    font-size: $font-big;
+    font-weight: bold;
+    line-height: 1.4;
+  }
+
+  .text {
+    max-width: 640px;
+    margin: $space-2 auto 0;
+    line-height: 1.9;
+    color: $color-muted;
+  }
+
+  .price {
+    margin-top: $space-3;
+    font-size: $font-title;
+    font-weight: bold;
+  }
+
+  // ردیف انتخاب رنگ
+  .colors {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: $space-2;
+    margin-top: $space-3;
+    font-size: $font-small;
+  }
+
+  .swatches {
+    display: flex;
+    gap: 12px;
+  }
+
+  // هر رنگ: یه دایره‌ی قابل کلیک
+  .swatch {
+    display: block;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .dot {
+    display: block;
+    width: 28px;
+    height: 28px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 50%;
+  }
+
+  .swatch-1 .dot {
+    background: #9fb5a8;                   // مریم‌گلی
+  }
+
+  .swatch-2 .dot {
+    background: #e8dfd0;                   // کرم
+  }
+
+  .swatch-3 .dot {
+    background: #c9726a;                   // قرمز تیره
+  }
+
+  // اسم رنگ: فقط اسم رنگ انتخاب‌شده دیده می‌شه
+  .color-name {
+    display: none;
+    font-weight: bold;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: center;
+    margin-top: $space-3;
+  }
+
+  .actions .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 $space-5;
+  }
+}
+
+// ---------- با انتخاب هر رنگ، سه چیز عوض می‌شه ----------
+
+// اسم رنگ
+.pick-1:checked ~ .intro .name-1,
+.pick-2:checked ~ .intro .name-2,
+.pick-3:checked ~ .intro .name-3 {
+  display: inline;
+}
+
+// حلقه‌ی دور دایره‌ی انتخاب‌شده
+.pick-1:checked ~ .intro .swatch-1,
+.pick-2:checked ~ .intro .swatch-2,
+.pick-3:checked ~ .intro .swatch-3 {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px $color-accent;
+}
+
+// عکس همزن: اول همه مخفی، فقط عکس رنگ انتخاب‌شده
+.feature .center .photo {
+  display: none;
+}
+
+.pick-1:checked ~ .showcase .photo-1,
+.pick-2:checked ~ .showcase .photo-2,
+.pick-3:checked ~ .showcase .photo-3 {
+  display: block;
+}
+
+// حلقه‌ی فوکوس با کیبورد
+.pick:focus-visible ~ .intro .swatches {
+  outline: 2px solid $color-accent;
+  outline-offset: 6px;
+}
+
+// ---------- بخش‌های مشترک ----------
+
+.addons,
+.tech,
+.recipes,
+.faq {
+  padding-top: $space-5;
+
+  .title {
+    margin-bottom: $space-3;
+    font-size: $font-title;
+    font-weight: bold;
+  }
+}
+
+// ---------- ملحقات ----------
+
+.addons {
+  .list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $space-2;
+  }
+
+  .card {
+    padding: $space-3;
+    background: $color-tile;
+    border-radius: 16px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  .image {
+    height: 120px;
+    margin-bottom: $space-2;
+  }
+
+  .image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;              // سفیدی پس‌زمینه‌ی عکس توی کارت حل می‌شه
+  }
+
+  .name {
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  .text {
+    margin-top: $space-1;
+    font-size: $font-small;
+    line-height: 1.9;
+    color: $color-muted;
+  }
+}
+
+// ---------- مشخصات فنی ----------
+
+.tech {
+  .list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 $space-5;
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: $space-2;
+    padding: $space-2 0;
+    border-bottom: 1px solid $color-line;
+    font-size: $font-small;
+  }
+
+  .key {
+    color: $color-muted;
+  }
+
+  .value {
+    font-weight: 500;
+  }
+}
+
+// ---------- دستورهای پیشنهادی ----------
+
+.recipes {
+  .list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $space-3;
+  }
+
+  .card {
+    display: block;
+  }
+
+  .image {
+    height: 220px;
+    overflow: hidden;
+    background: $color-tile;
+    border-radius: 16px;
+  }
+
+  .image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+
+  .card:hover .image img {
+    transform: scale(1.06);
+  }
+
+  .meta {
+    margin-top: $space-2;
+    font-size: 12px;
+    color: $color-muted;
+  }
+
+  .name {
+    margin-top: 4px;
+    font-size: 18px;
+    font-weight: bold;
+    transition: color 0.3s;
+  }
+
+  .card:hover .name {
+    color: $color-accent;
+  }
+
+  .text {
+    margin-top: $space-1;
+    font-size: $font-small;
+    line-height: 1.9;
+    color: $color-muted;
+  }
+}
+
+// ---------- سؤالات متداول ----------
+
+.faq {
+  .list {
+    display: grid;
+    gap: $space-1;
+    max-width: 800px;
+  }
+
+  .question {
+    background: $color-tile;
+    border-radius: 12px;
+  }
+
+  // خط سوال: متن راست، علامت چپ
+  .question summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $space-2 $space-3;
+    font-weight: 500;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  // علامت پیش‌فرض مرورگر (مثلث) رو برمی‌داریم
+  .question summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .question summary::after {
+    content: "+";
+    font-size: 20px;
+    color: $color-accent;
+  }
+
+  .question[open] summary::after {
+    content: "−";
+  }
+
+  .answer {
+    padding: 0 $space-3 $space-2;
+    font-size: $font-small;
+    line-height: 1.9;
+    color: $color-muted;
+  }
+}
+
+// ---------- ریسپانسیو ----------
+
+@media (max-width: $bp-mobile) {
+  .intro .title {
+    font-size: 28px;
+  }
+
+  .addons .list,
+  .recipes .list,
+  .tech .list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: $bp-small) {
+  .intro .colors {
+    flex-direction: column;
+    gap: $space-1;
+  }
+
+  .faq .question summary {
+    padding: 12px $space-2;
+  }
+
+  .faq .answer {
+    padding: 0 $space-2 12px;
+  }
+}

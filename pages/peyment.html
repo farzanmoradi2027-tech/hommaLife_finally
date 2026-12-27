@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>   اطلاعات پرداخت | لوازم خانگی</title>
+
+  <!-- فونت وزیرمتن -->
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- استایل‌ها -->
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+
+<!-- هدر -->
+<header class="header">
+  <div class="container">
+
+    <!-- لوگو -->
+    <a class="logo" href="index.html">
+      <img src="../images/logo-1.png" alt="هما لایف">
+    </a>
+
+    <!-- چک‌باکس نامرئی -->
+    <input class="toggle-input" type="checkbox" id="menu-toggle">
+
+    <!-- دکمه‌ی همبرگری -->
+    <label class="toggle" for="menu-toggle" aria-label="باز و بسته کردن منو">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <!-- پنل: فقط منو -->
+    <div class="panel">
+      <ul class="menu">
+        <li class="item"><a class="link" href="../index.html">خانه</a></li>
+
+        <li class="item drop">
+          <a class="link" href="products.html">محصولات</a>
+          <ul class="submenu">
+            <li><a class="sublink" href="products.html">جاروبرقی</a></li>
+            <li><a class="sublink" href="products.html">یخچال و فریزر</a></li>
+            <li><a class="sublink" href="products.html">ماشین لباسشویی</a></li>
+            <li><a class="sublink" href="products.html">ماشین ظرفشویی</a></li>
+            <li><a class="sublink" href="products.html">قهوه‌ساز</a></li>
+            <li><a class="sublink" href="products.html">سرخ‌کن و لوازم آشپزی</a></li>
+          </ul>
+        </li>
+
+        <li class="item drop">
+          <a class="link" href="brands.html">برندها</a>
+          <ul class="submenu">
+            <li><a class="sublink" href="brands.html">بوش</a></li>
+            <li><a class="sublink" href="brands.html">سامسونگ</a></li>
+            <li><a class="sublink" href="brands.html">اسمگ</a></li>
+            <li><a class="sublink" href="brands.html">ال‌جی</a></li>
+            <li><a class="sublink" href="pages/brands.html">فیلیپس</a></li>
+            <li><a class="sublink" href="brands.html">همه‌ی برندها</a></li>
+          </ul>
+        </li>
+
+        <li class="item"><a class="link" href="offers.html">پیشنهادهای ویژه</a></li>
+        <li class="item"><a class="link" href="magazine.html">مجله</a></li>
+        <li class="item"><a class="link" href="contact.html">تماس با ما</a></li>
+      </ul>
+    </div>
+
+    <!-- آیکن‌ها -->
+    <div class="icons">
+      <a href="#" aria-label="جستجو">
+        <img src="../images/icons/search.svg" alt="">
+      </a>
+      <a href="login.html" aria-label="ورود و ثبت‌نام">
+        <img src="../images/icons/user.svg" alt="">
+      </a>
+      <a href="#" aria-label="علاقه‌مندی‌ها">
+        <img src="../images/icons/heart.svg" alt="">
+      </a>
+      <a href="cart.html" aria-label="سبد خرید">
+        <img src="../images/icons/cart.svg" alt="">
+        <span class="cart-count">۲</span>
+      </a>
+    </div>
+
+  </div>
+</header>
+
+<main>
+
+  <!-- مسیر صفحه -->
+  <section class="breadcrumb">
+    <div class="container">
+      <a href="../index.html">خانه</a>
+      <span>/</span>
+      <a href="cart.html">سبد خرید</a>
+      <span>/</span>
+      <span>اطلاعات پرداخت</span>
+    </div>
+  </section>
+
+  <!-- نوار مراحل (مرحله‌ی ۳ فعلی) -->
+  <section class="stepper">
+    <div class="container">
+      <div class="item passed"><span class="dot">✓</span><span class="text">سبد خرید</span></div>
+      <div class="item passed"><span class="dot">✓</span><span class="text">اطلاعات ارسال</span></div>
+      <div class="item now"><span class="dot">۳</span><span class="text">اطلاعات پرداخت</span></div>
+    </div>
+  </section>
+
+  <!-- عنوان صفحه -->
+  <section class="page-title">
+    <div class="container">
+      <h1 class="title">اطلاعات پرداخت</h1>
+      <p class="text">روش پرداخت رو انتخاب کن.</p>
+    </div>
+  </section>
+
+  <section class="order">
+    <div class="container">
+
+      <!-- ستون راست -->
+      <div class="main">
+
+        <!-- روش پرداخت -->
+        <div class="block">
+          <h2 class="title">روش پرداخت</h2>
+          <div class="list">
+
+            <label class="option">
+              <input class="choice" type="radio" name="pay" checked>
+              <span class="card">
+                <span class="dot"></span>
+                <span class="info">
+                  <span class="name">درگاه بانکی</span>
+                  <span class="text">پرداخت از تمام کارت‌های عضو شتاب</span>
+                </span>
+                <span class="price"></span>
+              </span>
+            </label>
+
+            <label class="option">
+              <input class="choice" type="radio" name="pay">
+              <span class="card">
+                <span class="dot"></span>
+                <span class="info">
+                  <span class="name">پرداخت در محل</span>
+                  <span class="text">پرداخت هنگام تحویل کالا</span>
+                </span>
+                <span class="price"></span>
+              </span>
+            </label>
+
+            <label class="option">
+              <input class="choice" type="radio" name="pay">
+              <span class="card">
+                <span class="dot"></span>
+                <span class="info">
+                  <span class="name">پرداخت اقساطی</span>
+                  <span class="text">خرید قسطی با شرایط ویژه</span>
+                </span>
+                <span class="price"></span>
+              </span>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- کد تخفیف -->
+        <div class="block">
+          <h2 class="title">کد تخفیف</h2>
+          <form class="code" action="#">
+            <input class="input" type="text" placeholder="کد تخفیف رو بنویس" aria-label="کد تخفیف">
+            <button class="button" type="submit">اعمال</button>
+          </form>
+        </div>
+
+        <!-- اطلاعات سفارش -->
+        <div class="block">
+          <h2 class="title">اطلاعات سفارش</h2>
+
+          <div class="info-row">
+            <span class="key">ارسال به</span>
+            <span>تهران، خیابان ولیعصر، کوچه ۱۲، پلاک ۳۴، واحد ۵</span>
+          </div>
+          <div class="info-row">
+            <span class="key">زمان تحویل</span>
+            <span>یکشنبه ۱۱ آذر، ۹ تا ۱۳</span>
+          </div>
+
+          <div class="products">
+            <div class="pic"><img src="../images/products/p1.png" alt="ماشین لباسشویی بوش"></div>
+            <div class="pic"><img src="../images/products/p3.png" alt="کتری برقی اسمگ"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ستون چپ: خلاصه‌ی سفارش -->
+      <aside class="summary">
+        <h2 class="title">خلاصه‌ی سفارش</h2>
+
+        <div class="row">
+          <span class="key">جمع کالاها (۲ کالا)</span>
+          <span>۵۲,۱۰۰,۰۰۰ تومان</span>
+        </div>
+        <div class="row">
+          <span class="key">تخفیف</span>
+          <span>۳,۲۵۰,۰۰۰ تومان</span>
+        </div>
+        <div class="row">
+          <span class="key">هزینه ارسال</span>
+          <span>رایگان</span>
+        </div>
+        <div class="row pay">
+          <span class="key">مبلغ قابل پرداخت</span>
+          <span>۴۸,۸۵۰,۰۰۰ تومان</span>
+        </div>
+
+        <button class="button next" type="button">پرداخت از طریق درگاه بانکی</button>
+        <a class="back" href="shipping.html">بازگشت به اطلاعات ارسال</a>
+        <p class="note">پرداخت امن و مطمئن</p>
+      </aside>
+
+    </div>
+  </section>
+
+</main>
+    <!-- فوتر -->
+  
+    <footer class="footer">
+      <div class="container">
+          <span class="copy">© همه ی حقوق همالایف ، محفوظ است .</span>
+          <div class="links">
+              <a href="pages/contact.html">تماس با ما</a>
+              <a href="pages/magazine.html">مجله</a>
+              <a href="pages/brands.html">برندها</a>
+          </div>
+      </div>
+    </footer>
+
+</body>
+
+</html>

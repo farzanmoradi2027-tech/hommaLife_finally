@@ -1,0 +1,274 @@
+@use "../base/variables" as *;
+
+// هدر
+.header {
+  position: sticky;
+  top:0;
+  z-index: 10;
+  background: $color-bg;
+  border-bottom: 1px solid $color-line;
+  box-shadow: 0 2px 12px rgba(0 , 0 ,0 , 0.04);
+
+  .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    height: $header-height;
+  }
+
+  // لوگو: سمت راست
+  .logo {
+    display: flex;
+    align-items: center;
+  }
+
+  .logo img {
+    height: 48px;
+    width: auto;
+    max-width: none;
+  }
+
+  // چک‌باکس نامرئی
+  .toggle-input {
+    position: absolute;
+    width: 0;
+    height: 0;
+    opacity: 0;
+  }
+
+  // دکمه‌ی همبرگری: توی دسکتاپ مخفیه
+  .toggle {
+    display: none;
+  }
+
+  // پنل: توی دسکتاپ فقط یه پوشه‌ی نامرئیه
+  .panel {
+    display: contents;
+  }
+
+  // منوی اصلی: وسط هدر
+  .menu {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    font-size: $font-small;
+  }
+
+  .item {
+    position: relative;
+  }
+
+  .link {
+    display: block;
+    padding: 29px 0;
+    white-space: nowrap;
+    transition: color 0.2s;
+  }
+
+  .link:hover {
+    color: $color-accent;
+  }
+
+  .drop .link::after {
+    content: "▾";
+    margin-right: 6px;
+    font-size: 10px;
+  }
+
+  // زیرمنو
+  .submenu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    min-width: 340px;
+    padding: $space-1;
+    background: #ffffff;
+    border: 1px solid $color-line;
+    border-right: 2px solid $color-accent;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  }
+
+  .drop:hover .submenu,
+  .drop:focus-within .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .sublink {
+    display: block;
+    padding: 10px $space-2;
+    border-radius: 4px;
+    transition: padding 0.2s, color 0.2s, background 0.2s;
+  }
+
+  .sublink:hover {
+    padding-right: $space-3;
+    color: $color-accent;
+    background: $color-tile;
+  }
+
+  // ---------- آیکن‌ها ----------
+
+  .icons {
+    display: flex;
+    align-items: center;
+    justify-self: end;                     // می‌چسبه به لبه‌ی چپ
+    gap: 4px;
+  }
+
+  // هر آیکن: یه مربع ۴۰ پیکسلی قابل کلیک
+  .icons a {
+    position: relative;                    // عدد سبد نسبت به این جا می‌گیره
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    transition: opacity 0.3s;
+  }
+
+  // با رفتن موس: آیکن کم‌رنگ می‌شه
+  .icons a:hover {
+    opacity: 0.6;
+  }
+
+  .icons img {
+    width: 22px;
+    height: 22px;
+  }
+
+  // عدد کوچیک روی سبد خرید
+  .cart-count {
+    position: absolute;
+    top: 2px;
+    left: 0;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    background: $color-accent;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 10px;
+    line-height: 16px;
+    text-align: center;
+  }
+
+  // ---------- ریسپانسیو ----------
+
+  // تبلت و موبایل
+  @media (max-width: $bp-tablet) {
+
+    // هدر یک ردیف: لوگو راست، آیکن‌ها و دکمه چپ
+    .container {
+      display: flex;
+      align-items: center;
+      height: $header-height-small;
+    }
+
+    .logo {
+      order: 1;
+    }
+
+    .logo img {
+      height: 40px;
+    }
+
+    .icons {
+      order: 2;
+      margin-right: auto;                  // آیکن‌ها و دکمه می‌چسبن به چپ
+    }
+
+    // دکمه‌ی سه‌خطی: آخر از همه (لبه‌ی چپ)
+    .toggle {
+      order: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+    }
+
+    .toggle-input:focus-visible + .toggle {
+      outline: 2px solid $color-accent;
+    }
+
+    .toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: $color-text;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .toggle-input:checked + .toggle span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .toggle-input:checked + .toggle span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .toggle-input:checked + .toggle span:nth-child(3) {
+      transform:translateY(-7px) rotate(-45deg);
+    }
+
+    // پنل منو: زیر هدر، تمام عرض
+    .panel {
+      display: block;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      padding: $space-1 $space-2 $space-2;
+      background: $color-bg;
+      border-bottom: 1px solid $color-line;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+    }
+
+    .toggle-input:checked ~ .panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .menu {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      font-size: $font-normal;
+    }
+
+    .link {
+      padding: 14px 0;
+      border-bottom: 1px solid $color-line;
+    }
+
+    .submenu {
+      display: none;
+    }
+
+    .drop .link::after {
+      display: none;
+    }
+  }
+
+  @media (max-width: $bp-small) {
+    .logo img {
+      height: 36px;
+    }
+  }
+}

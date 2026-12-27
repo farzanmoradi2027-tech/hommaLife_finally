@@ -1,0 +1,404 @@
+@use "../base/variables" as *;
+
+// صفحه‌های اطلاعات ارسال و پرداخت
+.order {
+  padding-bottom: $space-5;
+
+  .container {
+    display: grid;
+    grid-template-columns: 1fr 360px;      // راست: بخش‌ها، چپ: خلاصه
+    gap: $space-4;
+    align-items: start;
+  }
+
+  // ستون راست: بخش‌ها زیر هم
+  .main {
+    display: grid;
+    gap: $space-2;
+  }
+
+  // هر بخش: کارت خاکستری گرم
+  .block {
+    padding: $space-3;
+    background: $color-tile;
+    border-radius: 16px;
+  }
+
+  .block > .title {
+    margin-bottom: $space-2;
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  // بالای بخش آدرس: عنوان راست، لینک چپ
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $space-2;
+  }
+
+  .top .title {
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  .change {
+    font-size: $font-small;
+    color: $color-accent;
+  }
+
+  // ---------- آدرس ----------
+
+  .address {
+    padding: $space-2;
+    background: #ffffff;
+    border-radius: 12px;
+    line-height: 1.9;
+  }
+
+  .address .name {
+    font-weight: bold;
+  }
+
+  .address .text {
+    font-size: $font-small;
+    color: $color-muted;
+  }
+
+  // افزودن آدرس جدید (با کلیک باز می‌شه)
+  .more {
+    margin-top: $space-2;
+  }
+
+  .more summary {
+    font-size: $font-small;
+    color: $color-accent;
+    cursor: pointer;
+  }
+
+  .fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-2;
+    margin-top: $space-2;
+  }
+
+  // آدرس کامل و دکمه: تمام عرض
+  .fields .wide {
+    grid-column: 1 / -1;
+  }
+
+  // کادرها روی خاکستری گرم، سفیدن
+  .fields .input,
+  .code .input {
+    background: #ffffff;
+  }
+
+  // ---------- کارت‌های انتخابی (روش ارسال، زمان، پرداخت) ----------
+
+  .list {
+    display: grid;
+    gap: $space-1;
+  }
+
+  .slots {
+    margin-top: $space-2;
+  }
+
+  .option {
+    display: block;
+    cursor: pointer;
+  }
+
+  // دکمه‌ی رادیویی واقعی: نامرئی
+  .choice {
+    position: absolute;
+    width: 0;
+    height: 0;
+    opacity: 0;
+  }
+
+  // هر گزینه: دایره، نوشته، قیمت
+  .card {
+    display: grid;
+    grid-template-columns: 24px 1fr auto;
+    gap: $space-2;
+    align-items: center;
+    padding: $space-2;
+    background: #ffffff;
+    border: 1px solid $color-line;
+    border-radius: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .option:hover .card {
+    border-color: $color-muted;
+  }
+
+  // دایره‌ی رادیویی ساختگی
+  .dot {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    border: 2px solid $color-muted;
+    border-radius: 50%;
+  }
+
+  // نقطه‌ی سبز داخل دایره: اول کوچیک و نامرئیه
+  .dot::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 10px;
+    height: 10px;
+    background: $color-accent;
+    border-radius: 50%;
+    transform: scale(0);
+    transition: transform 0.3s;
+  }
+
+  // وقتی گزینه انتخاب شده: قاب سبز، دایره‌ی سبز و نقطه‌ی داخلش
+  .choice:checked + .card {
+    border-color: $color-accent;
+    box-shadow: inset 0 0 0 1px $color-accent;  // ضخامت ۲ پیکسلی بدون جابه‌جا شدن
+  }
+
+  .choice:checked + .card .dot {
+    border-color: $color-accent;
+  }
+
+  .choice:checked + .card .dot::after {
+    transform: scale(1);
+  }
+
+  // با کیبورد روی گزینه می‌ریم: قاب سبز
+  .choice:focus-visible + .card,
+  .choice:focus-visible + .box {
+    outline: 2px solid $color-accent;
+  }
+
+  .info .name {
+    display: block;
+    font-weight: bold;
+  }
+
+  .info .text {
+    display: block;
+    font-size: 13px;
+    color: $color-muted;
+  }
+
+  .price {
+    font-size: $font-small;
+    font-weight: bold;
+  }
+
+  // ---------- انتخاب روز ----------
+
+  .days {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: $space-1;
+  }
+
+  .day {
+    display: block;
+    cursor: pointer;
+  }
+
+  .box {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    padding: 12px 4px;
+    background: #ffffff;
+    border: 1px solid $color-line;
+    border-radius: 12px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .day:hover .box {
+    border-color: $color-muted;
+  }
+
+  .choice:checked + .box {
+    border-color: $color-accent;
+    box-shadow: inset 0 0 0 1px $color-accent;
+    color:$color-accent;
+}
+
+.weekday {
+  font-size: 13px;
+}
+
+.date {
+  font-size: $font-normal;
+  font-weight: bold;
+}
+
+.cost {
+  font-size: 12px;
+  color: $color-muted;
+}
+
+// ---------- کد تخفیف و اطلاعات سفارش ----------
+
+.code {
+  display: flex;
+  gap: $space-1;
+}
+
+.code .button {
+  padding: 0 $space-3;
+  font-size: $font-small;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: $space-2;
+  padding: $space-1 0;
+  font-size: $font-small;
+  line-height: 1.9;
+}
+
+.info-row .key {
+  flex: none;
+  color: $color-muted;
+}
+
+.products {
+  display: flex;
+  gap: $space-1;
+  margin-top: $space-2;
+}
+
+.pic {
+  width: 64px;
+  height: 64px;
+  padding: 6px;
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+.pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+// ---------- خلاصه‌ی سفارش ----------
+
+.summary {
+  position: sticky;
+  top: $space-3;
+  padding: $space-3;
+  background: $color-tile;
+  border-radius: 16px;
+}
+
+.summary .title {
+  margin-bottom: $space-3;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: $space-1 0;
+  font-size: $font-small;
+}
+
+.key {
+  color: $color-muted;
+}
+
+.pay {
+  margin-top: $space-1;
+  padding-top: $space-2;
+  border-top: 1px solid #ffffff;
+  font-size: $font-normal;
+  font-weight: bold;
+}
+
+.pay .key {
+  color: $color-text;
+}
+
+// دکمه‌ی ادامه: لینک یا دکمه، هر دو تمام عرض
+.next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: $space-3;
+}
+
+.back {
+  display: block;
+  margin-top: $space-2;
+  font-size: $font-small;
+  text-align: center;
+  color: $color-muted;
+  transition: color 0.3s;
+}
+
+.back:hover {
+  color: $color-accent;
+}
+
+.note {
+  margin-top: $space-2;
+  font-size: 13px;
+  text-align: center;
+  color: $color-muted;
+}
+
+// ---------- ریسپانسیو ----------
+
+// تبلت: ستون خلاصه باریک‌تر
+@media (max-width: $bp-tablet) {
+  .container {
+    grid-template-columns: 1fr 320px;
+    gap: $space-3;
+  }
+}
+
+// موبایل: یک ستون، روزها سه‌تایی
+@media (max-width: $bp-mobile) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .summary {
+    position: static;
+  }
+
+  .days {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// کوچک: همه‌چیز جمع‌وجورتر
+@media (max-width: $bp-small) {
+  .block {
+    padding: $space-2;
+  }
+
+  .card {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .fields {
+    grid-template-columns: 1fr;
+  }
+
+  .days {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+}

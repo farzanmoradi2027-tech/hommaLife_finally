@@ -1,0 +1,153 @@
+@use "../base/variables" as *;
+
+// صفحه‌های ورود و ثبت‌نام
+.auth {
+  padding: $space-3 0 $space-5; // ۲۴ پیکسل بالا، ۴۸ پایین
+
+  // جعبه‌ی ۱۲۰۰ پیکسلی، دو نیمه
+  .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-3;
+  }
+
+  // ---------- نیمه‌ی فرم ----------
+
+  .box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; // فرم وسط نیمه (عمودی)
+    align-items: center; // فرم وسط نیمه (افقی)
+    padding: $space-4 $space-3;
+  }
+
+  // جعبه‌ی داخلی: عرض فرم رو محدود می‌کنه
+  .inner {
+    width: 100%;
+    max-width: 440px;
+  }
+
+  .box .title {
+    font-size: 28px;
+    font-weight: bold;
+  }
+
+  .box .text {
+    margin: $space-1 0 $space-4;
+    color: $color-muted;
+  }
+
+  // فرم: فیلدها زیر هم
+  .form {
+    display: grid;
+    gap: $space-2;
+  }
+
+  // نام و نام خانوادگی: دو ستون
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-2;
+  }
+
+  // لینک پایین فرم
+  .switch {
+    margin-top: $space-3;
+    font-size: $font-small;
+    text-align: center;
+    color: $color-muted;
+  }
+
+  .switch a {
+    font-weight: bold;
+    color: $color-accent;
+  }
+
+  .switch a:hover {
+    color: $color-hover;
+  }
+
+  // ---------- نیمه‌ی عکس ----------
+
+  .photo {
+    // چسبان: زیر هدر می‌مونه، وقتی فرم رو اسکرول می‌کنی
+    position: sticky;
+    top: calc(#{$header-height} + #{$space-3});
+    align-self: start; // به اندازه‌ی ارتفاع خودش، نه کش‌اومده
+
+    // ارتفاع = ارتفاع مرورگر منهای هدر و فاصله‌های بالا و پایین
+    height: calc(100vh - #{$header-height} - #{$space-5});
+    height: calc(100svh - #{$header-height} - #{$space-5});
+    min-height: 480px; // روی مرورگر خیلی کوتاه، له نشه
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; // نوشته‌ها پایین عکس
+    gap: $space-1;
+    padding: $space-4;
+    border-radius: 16px;
+    color: #ffffff;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.25);
+    background-color: #ece9e2;
+    background-image:
+      $overlay-bottom,
+      url("../images/banners/banner-login.png");
+    background-size: cover;
+    background-position: left center;
+  }
+
+  .photo .tag {
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  .photo .title {
+    font-size: $font-big;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .photo .text {
+    max-width: 320px;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  // ---------- ریسپانسیو ----------
+
+  // تبلت: هدر ۶۴ پیکسله، عکس کمی بلندتر می‌شه
+  @media (max-width: $bp-tablet) {
+    .photo {
+      top: calc(#{$header-height-small} + #{$space-3});
+      height: calc(100vh - #{$header-height-small} - #{$space-5});
+      height: calc(100svh - #{$header-height-small} - #{$space-5});
+      padding: $space-3;
+    }
+
+    .photo .title {
+      font-size: 28px;
+    }
+  }
+
+  // موبایل: فقط فرم، عکس مخفی
+  @media (max-width: $bp-mobile) {
+    .container {
+      grid-template-columns: 1fr;
+    }
+
+    .photo {
+      display: none;
+    }
+
+    .box {
+      padding: $space-2 0;
+    }
+  }
+
+  // کوچک: نام و نام خانوادگی زیر هم
+  @media (max-width: $bp-small) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+  }
+}

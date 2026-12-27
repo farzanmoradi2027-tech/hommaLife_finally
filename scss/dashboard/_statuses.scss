@@ -1,0 +1,71 @@
+@use "../base/variables" as *;
+
+// تابلو: چهار ستون
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-2;
+  align-items: start;                      // ستون‌ها هم‌قد نشن
+  margin-bottom: $space-2;
+}
+
+// هر ستون: خاکستری گرم
+.column {
+  padding: $space-2;
+  background: $color-tile;
+  border-radius: 16px;
+}
+
+// بالای ستون: برچسب وضعیت راست، تعداد چپ
+.column .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $space-2;
+}
+
+// هر سفارش: کارت سفید کوچیک
+.ticket {
+  display: block;                          // لینک، ولی مثل جعبه
+  margin-bottom: $space-1;
+  padding: 12px;
+  background: #ffffff;
+  border-radius: 12px;
+  font-size: 13px;
+  transition: transform 0.3s;
+}
+
+// با رفتن موس: کارت کمی بالا می‌آد
+.ticket:hover {
+  transform: translateY(-3px);
+}
+
+.ticket .no {
+  font-size: $font-small;
+  font-weight: bold;
+}
+
+.ticket .sub {
+  font-size: 12px;
+  color: $color-muted;
+}
+
+.ticket .amount {
+  margin: 4px 0;
+}
+
+// ---------- ریسپانسیو ----------
+
+// تبلت: دو ستون
+@media (max-width: $bp-tablet) {
+  .board {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+// کوچک: یک ستون
+@media (max-width: $bp-small) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+}

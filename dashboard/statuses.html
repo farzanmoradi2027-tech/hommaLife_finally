@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> وضعیت خرید | هما</title>
+
+    <!-- فونت وزیرمتن -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- استایل داشبورد -->
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+    <div class="shell">
+
+        <!-- چک‌باکس نامرئی: وضعیت باز یا بسته بودن منو -->
+        <input class="sidebar-input" type="checkbox" id="sidebar-toggle">
+
+        <!-- منوی کناری -->
+        <aside class="sidebar">
+            <a class="logo" href="index.html">
+                <img src="../images/logo-1.png" alt="هما لایف">
+            </a>
+
+            <nav class="nav">
+
+                <div class="group">
+                    <p class="group-title">منوی اصلی</p>
+                    <a class="link current" href="index.html">نمای کلی</a>
+                </div>
+
+                <div class="group">
+                    <p class="group-title">محصولات</p>
+                    <a class="link" href="product-form.html">بارگذاری محصول</a>
+                    <a class="link" href="categories.html">دسته‌بندی محصولات</a>
+                    <a class="link" href="products.html">لیست محصولات</a>
+                </div>
+
+                <div class="group">
+                    <p class="group-title">سفارش‌ها</p>
+                    <a class="link" href="statuses.html">وضعیت خرید</a>
+                    <a class="link" href="orders.html">لیست سفارش‌ها <span class="count">۱۸</span></a>
+                </div>
+
+                <div class="group">
+                    <p class="group-title">کاربران</p>
+                    <a class="link" href="groups.html">دسته‌بندی کاربران</a>
+                    <a class="link" href="customers.html">مشتریان</a>
+                </div>
+
+            </nav>
+        </aside>
+
+        <!-- پرده‌ی تیره: با کلیک روش، منو بسته می‌شه -->
+        <label class="overlay" for="sidebar-toggle"></label>
+
+        <!-- صفحه -->
+        <div class="page">
+
+            <!-- نوار بالا -->
+            <header class="topbar">
+                <label class="menu-button" for="sidebar-toggle" aria-label="باز کردن منو">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </label>
+
+                <input class="input search" type="search" placeholder="جستجو در محصولات، سفارش‌ها و مشتریان"
+                    aria-label="جستجو">
+
+                <div class="actions">
+                    <a class="site-link" href="../index.html">مشاهده سایت</a>
+                    <a class="notice" href="#">اعلان‌ها <span class="count">۳</span></a>
+                    <div class="user"><span class="avatar">م</span></div>
+                </div>
+            </header>
+
+            <!-- محتوا -->
+            <main class="content">
+
+                <!-- عنوان صفحه -->
+                <div class="head">
+                  <div>
+                    <h1 class="title">وضعیت خرید</h1>
+                    <p class="date">سفارش‌ها بر اساس مرحله‌ای که توش هستن</p>
+                  </div>
+                  <a class="button" href="orders.html">همه‌ی سفارش‌ها</a>
+                </div>
+        
+                <!-- تابلو: هر وضعیت یه ستون -->
+                <div class="board">
+        
+                  <div class="column">
+                    <div class="top">
+                      <span class="status wait">جدید</span>
+                      <span class="count">۳</span>
+                    </div>
+                    <a class="ticket" href="order.html">
+                      <p class="no">۱۰۲۴۸</p>
+                      <p class="sub">علی رضایی</p>
+                      <p class="amount">۳۲,۵۰۰,۰۰۰ تومان</p>
+                      <p class="sub">امروز ۱۰:۲۰</p>
+                    </a>
+                    <a class="ticket" href="order.html">
+                      <p class="no">۱۰۲۴۹</p>
+                      <p class="sub">سارا موسوی</p>
+                      <p class="amount">۱۶,۹۰۰,۰۰۰ تومان</p>
+                      <p class="sub">امروز ۱۰:۴۰</p>
+                    </a>
+                  </div>
+        
+                  <div class="column">
+                    <div class="top">
+                      <span class="status process">در حال آماده‌سازی</span>
+                      <span class="count">۲</span>
+                    </div>
+                    <a class="ticket" href="order.html">
+                      <p class="no">۱۰۲۴۷</p>
+                      <p class="sub">مریم احمدی</p>
+                      <p class="amount">۹,۸۰۰,۰۰۰ تومان</p>
+                      <p class="sub">امروز ۰۹:۱۵</p>
+                    </a>
+                  </div>
+        
+                  <div class="column">
+                    <div class="top">
+                      <span class="status process">ارسال شده</span>
+                      <span class="count">۲</span>
+                    </div>
+                    <a class="ticket" href="order.html">
+                      <p class="no">۱۰۲۴۶</p>
+                      <p class="sub">رضا کریمی</p>
+                      <p class="amount">۷۸,۹۰۰,۰۰۰ تومان</p>
+                      <p class="sub">دیروز</p>
+                    </a>
+                  </div>
+        
+                  <div class="column">
+                    <div class="top">
+                      <span class="status done">تحویل شده</span>
+                      <span class="count">۲</span>
+                    </div>
+                    <a class="ticket" href="order.html">
+                      <p class="no">۱۰۲۴۵</p>
+                      <p class="sub">سارا موسوی</p>
+                      <p class="amount">۱۲,۶۰۰,۰۰۰ تومان</p>
+                      <p class="sub">دیروز</p>
+                    </a>
+                  </div>
+        
+                </div>
+        
+                <!-- تنظیم وضعیت‌ها -->
+                <div class="panel">
+                  <h2 class="title">تنظیم وضعیت‌ها</h2>
+                  <div class="table-wrap">
+                    <table>
+                      <tr>
+                        <th>وضعیت</th>
+                        <th>توضیح</th>
+                        <th>پیامک به مشتری</th>
+                        <th>ترتیب</th>
+                        <th></th>
+                      </tr>
+                      <tr>
+                        <td><span class="status wait">جدید</span></td>
+                        <td>سفارش ثبت شده و منتظر بررسیه</td>
+                        <td>بله</td>
+                        <td>۱</td>
+                        <td><a class="edit" href="#">ویرایش</a></td>
+                      </tr>
+                      <tr>
+                        <td><span class="status process">در حال آماده‌سازی</span></td>
+                        <td>کالاها در حال بسته‌بندی‌ان</td>
+                        <td>بله</td>
+                        <td>۲</td>
+                        <td><a class="edit" href="#">ویرایش</a></td>
+                      </tr>
+                      <tr>
+                        <td><span class="status process">ارسال شده</span></td>
+                        <td>سفارش تحویل پست یا پیک شده</td>
+                        <td>بله</td>
+                        <td>۳</td>
+                        <td><a class="edit" href="#">ویرایش</a></td>
+                      </tr>
+                      <tr>
+                        <td><span class="status done">تحویل شده</span></td>
+                        <td>سفارش به دست مشتری رسیده</td>
+                        <td>خیر</td>
+                        <td>۴</td>
+                        <td><a class="edit" href="#">ویرایش</a></td>
+                      </tr>
+                      <tr>
+                        <td><span class="status cancel">لغو شده</span></td>
+                        <td>سفارش لغو شده و مبلغ برگشته</td>
+                        <td>بله</td>
+                        <td>۵</td><td><a class="edit" href="#">ویرایش</a></td>
+                    </tr>
+                  </table>
+                </div>
+              </div>
+      
+            </main>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,66 @@
+// رنگ‌ها
+$color-bg: #ffffff;               // پس‌زمینه‌ی سفید
+$color-tile: #f1f0ec;             // خاکستری گرم کاشی‌ها
+$color-text: #1f2421;             // نوشته‌های اصلی
+$color-muted: #6b6b6b;            // نوشته‌های کم‌رنگ
+$color-line: #eeeeee;             // خط‌های باریک
+$color-accent: #4f6f5a;           // سبز هما، فقط برای چند جای کوچیک
+$color-hover:#3f5c49;
+$color-page:#faf7f0;
+// رنگ وضعیت‌ها (فقط برای داشبورد)
+$color-success-bg: #e3ede6;
+$color-success: #3f5c49;
+$color-warning-bg: #f7edd9;
+$color-warning: #8a5a14;
+$color-danger-bg: #f6dedb;
+$color-danger: #9c2f27;
+$font-main: "Vazirmatn", Tahoma, sans-serif;
+
+// اندازه نوشته‌ها
+$font-small: 14px;
+$font-normal: 16px;
+$font-title: 24px;
+$font-big: 36px;
+
+// فاصله‌ها
+$space-1: 8px;
+$space-2: 16px;
+$space-3: 24px;
+$space-4: 32px;
+$space-5: 48px;
+
+// عرض ثابت کل قالب
+$width-site: 1200px;
+
+// اندازه‌های تغییر چیدمان
+$bp-tablet: 1024px;
+$bp-mobile: 768px;
+$bp-small: 480px;
+
+// رنگ فوتر: بژ گرم
+$color-footer: #e8e4da;                    // پس‌زمینه
+$color-footer-text: #1f2421;               // تیترها
+$color-footer-muted: #5f625d;              // نوشته‌های کم‌رنگ و لینک‌ها
+$color-footer-hover: #4f6f5a;              // رنگ لینک با رفتن موس (سبز اصلی)
+$color-footer-line: rgba(31, 36, 33, 0.12);   // خط‌های جداکننده
+$color-footer-border: rgba(31, 36, 33, 0.2);  // حاشیه‌ی کادر ایمیل و دکمه‌ها
+$color-footer-soft: #ffffff;               // زمینه‌ی کادر ایمیل
+$color-footer-button: #1f2421;             // دکمه‌ی عضویت
+$color-footer-button-text: #ffffff;
+$footer-logo-filter: none;                 // لوگو همون رنگ اصلی خودش می‌مونه
+
+// سایه ی پایین عکس ها، بالا شفاف ، پایین تیره
+
+$overlay-bottom: linear-gradient(
+    180deg ,
+    rgba(0,0,0,0)0% ,
+    rgba(0,0,0,0)35% ,
+    rgba(0,0,0,0.45)65% ,
+    rgba(0,0,0,0.85)100% ,
+);
+
+// ارتفاع هدر (دستکتاپ، تبلت و موبایل)
+$header-height: 80px;
+$header-height-small:64px;
+
+
